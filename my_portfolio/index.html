@@ -1,237 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Johnson Babarinde — Frontend Developer</title>
-  <meta name="description" content="Portfolio of Johnson Babarinde — Frontend developer (HTML, CSS, JavaScript)." />
-  <style>
-    :root{
-      --bg: #f5f5f5;
-      --card: #ffffff;
-      --text: #111;
-      --muted: #555;
-      --accent: #0b5cff;
-      --glass: rgba(255,255,255,0.6);
-    }
-    [data-theme="dark"]{
-      --bg: #0b0c0f;
-      --card: #0f1114;
-      --text: #e6eef8;
-      --muted: #9aa4b2;
-      --accent: #6aa6ff;
-      --glass: rgba(255,255,255,0.03);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
 
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
-    body{background:linear-gradient(180deg,var(--bg),var(--glass));color:var(--text);-webkit-font-smoothing:antialiased}
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
 
-    /* Header */
-    header{padding:6rem 1.25rem 3rem;text-align:center}
-    .hero{max-width:980px;margin:0 auto}
-    h1{font-size:2.25rem;margin:0 0.25rem;letter-spacing:-0.5px}
-    p.lead{margin:12px 0 0;color:var(--muted);font-size:1rem}
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 280px;
+        }
 
-    /* Nav */
-    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1rem 1.25rem;background:transparent;position:sticky;top:0}
-    .nav-left{display:flex;gap:12px;align-items:center}
-    .brand{font-weight:700}
-    .nav-right{display:flex;gap:8px;align-items:center}
-    .btn{background:var(--card);border:1px solid rgba(0,0,0,0.06);padding:10px 14px;border-radius:10px;cursor:pointer}
+        h1 {
+            margin-bottom: 20px;
+        }
 
-    /* Layout */
-    main{max-width:1100px;margin:32px auto;padding:0 1.25rem}
-    section{margin:48px 0}
+        #count {
+            font-size: 40px;
+            margin: 20px 0;
+        }
 
-    /* About */
-    .about{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center}
-    .about p{line-height:1.6;color:var(--muted)}
-    .avatar{width:100%;max-width:280px;border-radius:14px;padding:8px;background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02));box-shadow:0 6px 24px rgba(2,6,23,0.12)}
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
 
-    /* Projects grid */
-    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);transition:transform .36s cubic-bezier(.2,.9,.3,1),box-shadow .2s}
-    .card:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 20px 40px rgba(2,6,23,0.12)}
-    .project-title{margin:0 0 8px;font-size:1.05rem}
-    .project-desc{margin:0;color:var(--muted);font-size:0.95rem}
-    .project-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+        .increase { background: #4CAF50; color: white; }
+        .decrease { background: #f44336; color: white; }
+        .reset { background: #555; color: white; }
 
-    /* Buttons */
-    .primary{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
-
-    /* Contact / CV */
-    .contact-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-
-    /* Footer */
-    footer{text-align:center;padding:36px 16px;color:var(--muted)}
-
-    /* Animations (appear on scroll) */
-    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
-    .reveal.show{opacity:1;transform:none}
-
-    /* Responsive */
-    @media (max-width:980px){
-      .projects-grid{grid-template-columns:repeat(2,1fr)}
-      .about{grid-template-columns:1fr}
-      .avatar{margin:0 auto}
-    }
-    @media (max-width:640px){
-      h1{font-size:1.6rem}
-      .projects-grid{grid-template-columns:1fr}
-      nav{padding:12px}
-      .brand{font-size:0.95rem}
-    }
-
-    /* tiny accessibility focus */
-    a:focus,button:focus{outline:3px solid rgba(11,92,255,0.16)}
-  </style>
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
 </head>
-<body data-theme="light">
-  <nav>
-    <div class="nav-left">
-      <div class="brand">Johnson Babarinde</div>
+<body>
+
+    <div class="container">
+        <h1>Counter App</h1>
+        <div id="count">0</div>
+
+        <button class="increase" onclick="increase()">Increase</button>
+        <button class="decrease" onclick="decrease()">Decrease</button>
+        <button class="reset" onclick="resetCount()">Reset</button>
     </div>
-    <div class="nav-right">
-      <a class="btn" href="#about">About</a>
-      <a class="btn" href="#projects">Projects</a>
-      <a class="btn" href="#contact">Contact</a>
-      <button id="themeToggle" class="btn" aria-pressed="false" title="Toggle light / dark">🌗</button>
-    </div>
-  </nav>
 
-  <header class="hero">
-    <h1>Hi — I'm Johnson Babarinde</h1>
-    <p class="lead">Frontend developer focused on delightful, accessible interfaces using HTML, CSS & JavaScript.</p>
-  </header>
+    <script>
+        let count = 0;
 
-  <main>
-    <section id="about" class="reveal">
-      <div class="about">
-        <div>
-          <h2>About Me</h2>
-          <p>I design and build responsive, accessible user interfaces. I enjoy turning ideas into polished code — from static landing pages to interactive components. I work primarily with <strong>HTML, CSS</strong> and <strong>JavaScript</strong>.</p>
-          <p>My strengths: attention to detail, clean semantic markup, performance-minded CSS, and creating intuitive interactions.</p>
-          <div style="margin-top:16px" class="contact-cta">
-            <a class="primary" href="#projects">See my work</a>
-            <!-- Downloadable CV link: place your real file at /assets/Johnson_Babarinde_CV.pdf in the repo -->
-            <a class="btn" href="/assets/Johnson_Babarinde_CV.pdf" download>Download CV</a>
-          </div>
-        </div>
-        <div style="text-align:center">
-          <img class="avatar" src="https://via.placeholder.com/280x280.png?text=Your+Photo" alt="Johnson Babarinde" />
-        </div>
-      </div>
-    </section>
+        function increase() {
+            count++;
+            updateDisplay();
+        }
 
-    <section id="projects" class="reveal">
-      <h2>Selected Projects</h2>
-      <div class="projects-grid">
-        <!-- Project 1: Personal Portfolio (real project example) -->
-        <article class="card">
-          <h3 class="project-title">Personal Portfolio (This Site)</h3>
-          <p class="project-desc">A responsive portfolio built with semantic HTML, modern CSS (responsive grid), and vanilla JavaScript for interactivity and theme toggle.</p>
-          <div class="project-meta">
-            <div style="font-size:0.9rem;color:var(--muted)">HTML • CSS • JavaScript</div>
-            <div>
-              <a class="btn" href="#" onclick="openDemo('https://your-username.github.io/portfolio')">Live</a>
-              <a class="btn" href="#" onclick="openDemo('https://github.com/your-username/portfolio')">Code</a>
-            </div>
-          </div>
-        </article>
+        function decrease() {
+            count--;
+            updateDisplay();
+        }
 
-        <!-- Project 2: E‑commerce Landing (real project example) -->
-        <article class="card">
-          <h3 class="project-title">E‑commerce Landing</h3>
-          <p class="project-desc">Landing page for a fictional shop featuring responsive layout, product grid, and lightweight carousel built with vanilla JS.</p>
-          <div class="project-meta">
-            <div style="font-size:0.9rem;color:var(--muted)">HTML • CSS • JavaScript</div>
-            <div>
-              <a class="btn" href="#" onclick="openDemo('https://your-username.github.io/shop-landing')">Live</a>
-              <a class="btn" href="#" onclick="openDemo('https://github.com/your-username/shop-landing')">Code</a>
-            </div>
-          </div>
-        </article>
+        function resetCount() {
+            count = 0;
+            updateDisplay();
+        }
 
-        <!-- Project 3: Dashboard UI (real project example) -->
-        <article class="card">
-          <h3 class="project-title">Analytics Dashboard (UI)</h3>
-          <p class="project-desc">Interactive dashboard UI prototype with charts, filters and responsive panels. Built as a front-end-only demo.</p>
-          <div class="project-meta">
-            <div style="font-size:0.9rem;color:var(--muted)">HTML • CSS • JavaScript</div>
-            <div>
-              <a class="btn" href="#" onclick="openDemo('https://your-username.github.io/dashboard-ui')">Live</a>
-              <a class="btn" href="#" onclick="openDemo('https://github.com/your-username/dashboard-ui')">Code</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
+        function updateDisplay() {
+            document.getElementById("count").innerText = count;
+        }
+    </script>
 
-    <section id="contact" class="reveal">
-      <h2>Contact</h2>
-      <p style="color:var(--muted)">I'm open to freelance work and full-time roles. Reach out and let's build something great.</p>
-      <div style="margin-top:14px">
-        <a class="primary" href="mailto:youremail@example.com">Email me</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © 2025 Johnson Babarinde — Built with ❤️ • <a href="#projects">Projects</a>
-  </footer>
-
-  <script>
-    // Theme toggle (light / dark) + persist to localStorage
-    const btn = document.getElementById('themeToggle');
-    const root = document.documentElement;
-    function setTheme(t){
-      document.body.setAttribute('data-theme', t);
-      btn.setAttribute('aria-pressed', String(t === 'dark'));
-      localStorage.setItem('jb_theme', t);
-    }
-    btn.addEventListener('click', ()=>{
-      const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-    });
-    // init
-    (function(){
-      const stored = localStorage.getItem('jb_theme');
-      if(stored) setTheme(stored);
-      else{
-        // prefer system dark
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        setTheme(prefersDark ? 'dark' : 'light');
-      }
-    })();
-
-    // reveal on scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); })
-    },{threshold:0.12});
-    reveals.forEach(r=>io.observe(r));
-
-    // helper to open demo links (replace with your real links)
-    function openDemo(url){
-      if(!url || url.includes('your-username')){
-        alert('Replace the placeholder links with your real project links (in the HTML file).');
-        return;
-      }
-      window.open(url,'_blank');
-    }
-
-    // small keyboard accessibility: skip to main
-    document.addEventListener('keydown', (e)=>{
-      if(e.key==='k' && (e.ctrlKey||e.metaKey)){
-        document.querySelector('main').scrollIntoView({behavior:'smooth'});
-      }
-    });
-  </script>
-
-  <!--
-  DEPLOYMENT NOTES (remove this comment before publishing if you want):
-
-  1) To preview locally:
-     - Save this file as index.html in a f
+</body>
+</html>
 
