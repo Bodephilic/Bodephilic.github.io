@@ -1,93 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Counter App</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-        }
-
-        .container {
-            text-align: center;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 280px;
-        }
-
-        h1 {
-            margin-bottom: 20px;
-        }
-
-        #count {
-            font-size: 40px;
-            margin: 20px 0;
-        }
-
-        button {
-            padding: 12px 20px;
-            margin: 5px;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-
-        .increase { background: #4CAF50; color: white; }
-        .decrease { background: #f44336; color: white; }
-        .reset { background: #555; color: white; }
-
-        button:hover {
-            opacity: 0.8;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Johnson Babarinde — Frontend Developer</title>
+  <meta name="description" content="Johnson Babarinde — Frontend developer specialized in HTML, CSS and JavaScript. 3 years experience building responsive, accessible user interfaces." />
+  <meta name="author" content="Johnson Babarinde" />
+  <meta property="og:title" content="Johnson Babarinde — Frontend Developer" />
+  <meta property="og:description" content="Frontend developer specialized in HTML, CSS and JavaScript. 3 years experience building responsive, accessible user interfaces." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <div class="container">
-        <h1>Counter App</h1>
-        <div id="count">0</div>
-
-        <button class="increase" onclick="increase()">Increase</button>
-        <button class="decrease" onclick="decrease()">Decrease</button>
-        <button class="reset" onclick="resetCount()">Reset</button>
+  <header class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-inner">
+        <h1>Johnson Babarinde</h1>
+        <p class="lead">Frontend Developer — HTML, CSS & JavaScript</p>
+        <p class="muted">3 years experience building responsive, accessible user interfaces.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="resume.pdf" download>Download Resume</a>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        let count = 0;
+  <main class="wrap">
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>Hi — I'm <strong>Johnson Babarinde</strong>, a frontend specialist focused on building clean, accessible, and performant interfaces using HTML, CSS, and JavaScript. I enjoy turning designs into delightful user experiences and learning modern tooling.</p>
+    </section>
 
-        function increase() {
-            count++;
-            updateDisplay();
-        }
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>HTML5 & Semantic Markup</li>
+        <li>CSS3, Flexbox, Grid, Responsive Design</li>
+        <li>Vanilla JavaScript (ES6+), DOM, Fetch API</li>
+        <li>Tooling: NPM, build tools, Git</li>
+        <li>Accessibility (a11y) & Performance</li>
+      </ul>
+    </section>
 
-        function decrease() {
-            count--;
-            updateDisplay();
-        }
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <div class="card">
+        <h3>Frontend Developer</h3>
+        <div class="muted">3 years</div>
+        <p>Worked on responsive websites and single-page applications, focusing on semantic HTML, component CSS, and performant JavaScript. Collaborated with designers and backend engineers to deliver polished products.</p>
+      </div>
+    </section>
 
-        function resetCount() {
-            count = 0;
-            updateDisplay();
-        }
+    <section id="projects" class="section">
+      <h2>Selected Projects</h2>
+      <div class="grid" id="projects-grid">
+        <!-- Projects inserted by script.js -->
+      </div>
+    </section>
 
-        function updateDisplay() {
-            document.getElementById("count").innerText = count;
-        }
-    </script>
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>If you'd like to work together or see my full CV, email me at <a id="email-link" href="babarindejohnson1@gmail.com">babarindejohnson1@gmail.com</a>.</p>
+    </section>
+  </main>
 
+  <footer class="footer">
+    <div class="wrap">© <span id="year"></span> Johnson Babarinde — Built with HTML, CSS & JavaScript</div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
